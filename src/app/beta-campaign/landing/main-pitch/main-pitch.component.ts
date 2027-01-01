@@ -1,5 +1,5 @@
 import {NgxSpinnerService} from "ngx-spinner";
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {EnvironmentLoaderService} from "../../../shared/services/environment-loader.service";
 import {NGXLogger} from "ngx-logger";
@@ -15,6 +15,7 @@ import {CelebrationService} from "../../../shared/services/celebration.service";
     selector: 'app-main-pitch',
     templateUrl: './main-pitch.component.html',
     styleUrls: ['./main-pitch.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MainPitchComponent implements OnInit, OnDestroy {

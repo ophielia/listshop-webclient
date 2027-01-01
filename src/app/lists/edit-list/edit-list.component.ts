@@ -1,4 +1,4 @@
-import {Component, HostListener, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {Meta, Title} from "@angular/platform-browser";
 import {ActivatedRoute} from "@angular/router";
 import {LandingFixService} from "../../shared/services/landing-fix.service";
@@ -22,6 +22,7 @@ import {ItemDetails} from "../../model/Itemdetails";
     selector: 'app-edit-list',
     templateUrl: './edit-list.component.html',
     styleUrls: ['./edit-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditListComponent implements OnInit, OnDestroy {

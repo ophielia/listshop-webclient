@@ -1,8 +1,9 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {debounceTime, map} from 'rxjs/operators';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {ITag, Tag} from "../../../model/tag";
 import {Dish} from "../../../model/dish";
 import TagType from "../../../model/tag-type";
-import {Subscription} from "rxjs";
+import {Observable, Subscription} from "rxjs";
 import {TagService} from "../../services/tag.service";
 import {TagTreeService} from "../../services/tag-tree.service";
 import {ContentType, GroupType, TagTree} from "../../services/tag-tree.object";
@@ -13,6 +14,7 @@ import {NGXLogger} from "ngx-logger";
     selector: 'app-tag-select',
     templateUrl: './tag-select.component.html',
     styleUrls: ['./tag-select.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TagSelectComponent implements OnInit, OnDestroy {
@@ -29,8 +31,7 @@ export class TagSelectComponent implements OnInit, OnDestroy {
 
     tagList: ITag[];
 
-    autoSelectedTag: ITag;
-    filteredTags: ITag[];
+    query = "";
 
     name: string;
     loaded: boolean = false;
@@ -48,7 +49,6 @@ export class TagSelectComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-        this.autoSelectedTag = null;
         this.showAddTags = false;
 
         let tagTypesAsArray = this.tagTypes.split(",")
@@ -64,45 +64,26 @@ export class TagSelectComponent implements OnInit, OnDestroy {
 
     }
 
-    filterTags(event) {
-        this.logger.debug('query:' + event.query);
-        if (event.query && this.loaded) {
-            if (this.tagList) {
-                let filterBy = event.query.toLocaleLowerCase();
-                this.filteredTags = this.tagList.filter((tag: ITag) =>
-                    tag.name.toLocaleLowerCase().indexOf(filterBy) !== -1);
-                this.showAddTags = this.filteredTags.length == 0 && this.allowAdd;
-            }
-        } else {
-            this.filteredTags = null;
-            this.showAddTags = false;
-        }
-    }
+    searchTags = (terms: Observable<string>) => terms.pipe(
+        debounceTime(200),
+        map(query => {
+            const term = query.toLocaleLowerCase();
+            const results = term && this.loaded && this.tagList
+                ? this.tagList.filter(tag => tag.name.toLocaleLowerCase().includes(term))
+                : [];
+            this.showAddTags = !!term && this.loaded && this.allowAdd && !results.length;
+            return results;
+        })
+    );
 
-    bingo(event) {
-        this.tagSelected.emit(event);
-        this.autoSelectedTag = null;
-        this.filteredTags = null;
-        if (event) {
-            event.panelVisible = false;
-        }
+    selectTag(tag: ITag) {
+        this.tagSelected.emit(tag);
+        this.cancelAdd();
     }
 
     cancelAdd() {
         this.showAddTags = false;
-        this.autoSelectedTag = null;
-        this.filteredTags = null;
-    }
-
-    checkSearchEnter(el) {
-        // when the user clicks on return from the search box
-        // if only one tag is in the list, select this tag
-        if (this.filteredTags && this.filteredTags.length == 1) {
-            this.bingo(this.filteredTags[0]);
-            if (el) {
-                el.panelVisible = false;
-            }
-        }
+        this.query = "";
     }
 
     isIncluded(tagtype: string) {
@@ -121,7 +102,7 @@ export class TagSelectComponent implements OnInit, OnDestroy {
     add(tagtype: string) {
         let tag = new Tag();
         tag.tag_type = tagtype;
-        tag.name = this.autoSelectedTag.name;
+        tag.name = this.query;
         this.createTag.emit(tag);
         this.cancelAdd();
     }

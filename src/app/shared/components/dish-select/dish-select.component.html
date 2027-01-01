@@ -2,17 +2,9 @@
 <table>
   <tr>
     <td>
-      <p-autoComplete [(ngModel)]="autoSelectedDish"
-        [suggestions]="filteredDishList"
-        (completeMethod)="filterDishes($event)"
-        optionLabel="name"
-        inputStyleClass="autocomplete-input"
-        panelStyleClass="autocomplete-panel"
-        styleClass="ls-autocomplete"
-        (onSelect)="bingo($event.value)"
-
-        placeholder="{{showText}}" [minLength]="1" > -->
-      </p-autoComplete>
+      <input class="ls-autocomplete" [(ngModel)]="query" [ngbTypeahead]="searchDishes"
+        [resultFormatter]="dishName" [placeholder]="showText || ''" popupClass="ls-suggestions"
+        (selectItem)="$event.preventDefault(); selectDish($event.item)">
     </td>
     @if (showCancelButton) {
       <td  class="cancel-button" (click)="cancelDishInput()">X</td>

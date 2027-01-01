@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {ConfirmDialogService} from "../../services/confirm-dialog.service";
 
 
@@ -6,6 +6,7 @@ import {ConfirmDialogService} from "../../services/confirm-dialog.service";
     selector: 'app-confirm-dialog',
     templateUrl: 'confirm-dialog.component.html',
     styleUrls: ['confirm-dialog.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

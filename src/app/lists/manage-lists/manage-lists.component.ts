@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {LandingFixService} from "../../shared/services/landing-fix.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {Meta, Title} from "@angular/platform-browser";
@@ -11,6 +11,7 @@ import {NestedShoppingList} from "../../model/shoppingList";
     selector: 'app-manage-lists',
     templateUrl: './manage-lists.component.html',
     styleUrls: ['./manage-lists.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ManageListsComponent implements OnInit, OnDestroy {

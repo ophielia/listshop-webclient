@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {LandingFixService} from "../../shared/services/landing-fix.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {Meta, Title} from "@angular/platform-browser";
@@ -13,6 +13,7 @@ import {ConfirmDialogService} from "../../shared/services/confirm-dialog.service
     selector: 'app-manage-meal-plans',
     templateUrl: './manage-meal-plans.component.html',
     styleUrls: ['./manage-meal-plans.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ManageMealPlansComponent implements OnInit, OnDestroy {

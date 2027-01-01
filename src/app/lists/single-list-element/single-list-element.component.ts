@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {LandingFixService} from "../../shared/services/landing-fix.service";
 import {ActivatedRoute} from "@angular/router";
 import {Title} from "@angular/platform-browser";
@@ -7,6 +7,7 @@ import {Title} from "@angular/platform-browser";
     selector: 'app-single-list-element',
     templateUrl: './single-list-element.component.html',
     styleUrls: ['./single-list-element.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SingleListElementComponent implements OnInit {

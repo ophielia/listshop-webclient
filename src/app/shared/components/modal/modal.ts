@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ChangeDetectionStrategy} from '@angular/core';
 
 
 @Component({
@@ -21,6 +21,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
       background: rgba(0, 0, 0, 0.2);
     }
   `],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ModalComponent {

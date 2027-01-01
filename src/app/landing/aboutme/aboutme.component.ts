@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {LandingFixService} from "../../shared/services/landing-fix.service";
 import {ActivatedRoute} from "@angular/router";
 import {Meta, Title} from "@angular/platform-browser";
@@ -7,6 +7,7 @@ import {Meta, Title} from "@angular/platform-browser";
     selector: 'app-aboutme',
     templateUrl: './aboutme.component.html',
     styleUrls: ['./aboutme.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AboutmeComponent {

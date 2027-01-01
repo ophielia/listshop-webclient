@@ -1,7 +1,7 @@
 import {ComponentFixture, fakeAsync, flush, TestBed, tick} from '@angular/core/testing';
 import {FormsModule} from '@angular/forms';
 import {NoopAnimationsModule} from '@angular/platform-browser/animations';
-import {AutoCompleteModule} from 'primeng/autocomplete';
+import {NgbTypeaheadModule} from '@ng-bootstrap/ng-bootstrap';
 import {NGXLogger} from 'ngx-logger';
 import {of} from 'rxjs';
 import {TagSelectComponent} from './tag-select.component';
@@ -18,7 +18,7 @@ describe(component.name + ' autocomplete integration', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [TagSelectComponent, TagSelectInlineComponent],
-      imports: [FormsModule, AutoCompleteModule, NoopAnimationsModule],
+      imports: [FormsModule, NgbTypeaheadModule, NoopAnimationsModule],
       providers: [
         {provide: NGXLogger, useValue: {debug: () => {}}},
         {provide: TagService, useValue: {}},
@@ -43,7 +43,7 @@ describe(component.name + ' autocomplete integration', () => {
     fixture.detectChanges();
     tick();
     fixture.detectChanges();
-    const suggestion: HTMLElement = fixture.nativeElement.querySelector('.p-autocomplete-option');
+    const suggestion: HTMLElement = fixture.nativeElement.querySelector('[role="option"]');
     expect(suggestion.textContent).toContain('Carrot');
     suggestion.click();
     fixture.detectChanges();
@@ -71,6 +71,21 @@ describe(component.name + ' autocomplete integration', () => {
     flush();
   }));
 
+  it('creates a tag with the typed name', fakeAsync(() => {
+    fixture.componentInstance.allowAdd = true;
+    const created = spyOn(fixture.componentInstance.createTag, 'emit');
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    input.value = 'New ingredient';
+    input.dispatchEvent(new Event('input'));
+    tick(250);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('.add-link').click();
+    expect(created).toHaveBeenCalledWith(jasmine.objectContaining({
+      name: 'New ingredient', tag_type: 'Ingredient'
+    }));
+    flush();
+  }));
+
   it('selects the sole matching tag with Enter', fakeAsync(() => {
     const selected = spyOn(fixture.componentInstance.tagSelected, 'emit');
     const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
@@ -79,7 +94,7 @@ describe(component.name + ' autocomplete integration', () => {
     input.dispatchEvent(new Event('input'));
     tick(250);
     fixture.detectChanges();
-    input.dispatchEvent(new KeyboardEvent('keyup', {key: 'Enter', bubbles: true}));
+    input.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
     fixture.detectChanges();
     tick();
     fixture.detectChanges();
@@ -97,7 +112,7 @@ describe('Shared dish autocomplete integration', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [DishSelectComponent],
-      imports: [FormsModule, AutoCompleteModule, NoopAnimationsModule],
+      imports: [FormsModule, NgbTypeaheadModule, NoopAnimationsModule],
       providers: [{provide: NGXLogger, useValue: {debug: () => {}}}]
     }).compileComponents();
     fixture = TestBed.createComponent(DishSelectComponent);
@@ -121,7 +136,7 @@ describe('Shared dish autocomplete integration', () => {
     fixture.detectChanges();
     tick();
     fixture.detectChanges();
-    const suggestion: HTMLElement = fixture.nativeElement.querySelector('.p-autocomplete-option');
+    const suggestion: HTMLElement = fixture.nativeElement.querySelector('[role="option"]');
     expect(suggestion.textContent).toContain('Carrot soup');
     suggestion.click();
     fixture.detectChanges();

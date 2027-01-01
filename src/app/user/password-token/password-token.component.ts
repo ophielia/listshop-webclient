@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Meta, Title} from '@angular/platform-browser';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AuthenticationService} from "../../shared/services/authentication.service";
@@ -10,6 +10,7 @@ import {ErrorType} from "../../model/error-type";
     selector: 'app-password-token',
     templateUrl: './password-token.component.html',
     styleUrls: ['./password-token.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PasswordTokenComponent implements OnInit {

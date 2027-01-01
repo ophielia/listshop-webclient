@@ -3,7 +3,6 @@ import {CommonModule} from '@angular/common';
 
 import {DishesRoutingModule} from './dishes-routing.module';
 import {SharedModule} from "../shared/shared.module";
-import {ToggleSwitchModule} from "primeng/toggleswitch";
 import {FormsModule} from "@angular/forms";
 import {ManageDishesComponent} from "./manage-dishes/manage-dishes.component";
 import {DishesComponent} from "./dishes.component";
@@ -32,7 +31,6 @@ import {AddIngredientInlineComponent} from './add-ingredient-inline-component/ad
         CommonModule,
         DishesRoutingModule,
         SharedModule,
-        ToggleSwitchModule,
         FormsModule,
         NgbRatingModule
     ],

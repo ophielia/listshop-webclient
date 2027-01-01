@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {LandingFixService} from "../../../shared/services/landing-fix.service";
 import {ActivatedRoute} from "@angular/router";
 import {Title} from "@angular/platform-browser";
@@ -8,6 +8,7 @@ import {Dish, IDish} from "../../../model/dish";
     selector: 'app-single-dish-element',
     templateUrl: './single-dish-element.component.html',
     styleUrls: ['./single-dish-element.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SingleDishElementComponent implements OnInit {

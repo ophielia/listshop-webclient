@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { ColorPickerService } from '../../shared/services/color-picker.service';
 import packageJson from '../../../../package.json';
 
@@ -6,6 +6,7 @@ import packageJson from '../../../../package.json';
     selector: 'app-footer',
     templateUrl: './footer.component.html',
     styleUrls: ['./footer.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FooterComponent {

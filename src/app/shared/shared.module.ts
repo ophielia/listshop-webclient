@@ -14,7 +14,6 @@ import {AuthenticationService} from "./services/authentication.service";
 import {ListService} from "./services/list.service";
 import {DishService} from "./services/dish.service";
 import {DishSelectComponent} from "./components/dish-select/dish-select.component";
-import {AutoCompleteModule} from "primeng/autocomplete";
 import {FormsModule} from "@angular/forms";
 import {TagSelectComponent} from "./components/tag-select/tag-select.component";
 import {TagService} from "./services/tag.service";
@@ -66,7 +65,6 @@ import {TagSelectInlineComponent} from "./components/tag-select-inline/tag-selec
         RouterModule,
         NgxPageScrollModule,
         NgbModule,
-        AutoCompleteModule,
         FormsModule
     ],
     declarations: [

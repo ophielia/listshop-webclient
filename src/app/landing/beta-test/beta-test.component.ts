@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {AuthenticationService} from "../../shared/services/authentication.service";
 import {UserService} from "../../shared/services/user.service";
 import {UserProperty} from "../../model/userproperty";
@@ -8,6 +8,7 @@ import {NgxSpinnerService} from "ngx-spinner";
     selector: 'app-beta-test',
     templateUrl: './beta-test.component.html',
     styleUrls: ['./beta-test.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BetaTestComponent implements OnInit {

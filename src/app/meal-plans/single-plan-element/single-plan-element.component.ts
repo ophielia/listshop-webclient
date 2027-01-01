@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {LandingFixService} from "../../shared/services/landing-fix.service";
 import {ActivatedRoute} from "@angular/router";
 import {Title} from "@angular/platform-browser";
@@ -7,6 +7,7 @@ import {Title} from "@angular/platform-browser";
     selector: 'app-single-plan-element',
     templateUrl: './single-plan-element.component.html',
     styleUrls: ['./single-plan-element.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SinglePlanElementComponent implements OnInit {

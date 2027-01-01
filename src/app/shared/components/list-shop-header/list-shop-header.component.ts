@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from "@angular/router";
 import {AuthenticationService} from "../../services/authentication.service";
 import {WINDOW} from "../../services/windows.service";
@@ -7,6 +7,7 @@ import {WINDOW} from "../../services/windows.service";
     selector: 'app-list-shop-header',
     templateUrl: './list-shop-header.component.html',
     styleUrls: ['./list-shop-header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ListShopHeaderComponent implements OnInit {

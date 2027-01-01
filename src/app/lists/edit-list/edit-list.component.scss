@@ -1,71 +1,5 @@
 @import '../../../assets/scss/variable';
 
-
-:host ::ng-deep .p-toggleswitch-checked {
-  .p-toggleswitch-slider {
-    background: $color_basic_orange;
-  }
-
-  &:not(.p-disabled):hover .p-toggleswitch-slider {
-    background: $color_basic_orange;
-  }
-
-  &:enabled:focus {
-    box-shadow: unset;
-    border-color: unset;
-  }
-
-}
-
-:host ::ng-deep .p-inputtext {
-  padding: 1px;
-  border: 1px solid $color_tapa;
-  text-indent: 2px;
-
-  &:enabled:focus {
-    box-shadow: unset;
-    border-color: $color_tapa;
-  }
-
-  &:enabled:hover {
-    border-color: $color_tapa;
-  }
-
-}
-
-
-:host ::ng-deep .p-focus {
-  &:hover .p-toggleswitch-slider {
-    outline: 0 none;
-    outline-offset: 0;
-    box-shadow: unset;
-  }
-
-  &:active .p-toggleswitch-slider {
-    outline: 0 none;
-    outline-offset: 0;
-    box-shadow: unset;
-  }
-
-  &:hover {
-    outline: 0 none;
-    outline-offset: 0;
-    box-shadow: unset;
-  }
-
-  &:active {
-    outline: 0 none;
-    outline-offset: 0;
-    box-shadow: unset;
-  }
-
-  outline: 0 none;
-  outline-offset: 0;
-  box-shadow: unset;
-
-}
-
-
 table.legend-table {
   width: 100%;
 
@@ -217,6 +151,4 @@ table.display-frequent {
   font-style: oblique;
   color: $color_tapa;
 }
-
-
 

@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Meta, Title} from '@angular/platform-browser';
 import {ActivatedRoute, Router} from '@angular/router';
 
@@ -6,6 +6,7 @@ import {ActivatedRoute, Router} from '@angular/router';
     selector: 'app-reset-confirm',
     templateUrl: './reset-confirm.component.html',
     styleUrls: ['./reset-confirm.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ResetConfirmComponent implements OnInit {

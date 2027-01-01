@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, HostListener, Inject, DOCUMENT} from '@angular/core';
+import {AfterViewInit, Component, HostListener, Inject, DOCUMENT, ChangeDetectionStrategy} from '@angular/core';
 
 import {WINDOW} from '../services/windows.service';
 import {BreakpointObserver} from '@angular/cdk/layout';
@@ -8,6 +8,7 @@ import {AuthenticationService} from "../services/authentication.service";
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HeaderComponent implements AfterViewInit {

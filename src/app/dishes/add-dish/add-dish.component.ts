@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {LandingFixService} from "../../shared/services/landing-fix.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {Meta, Title} from "@angular/platform-browser";
@@ -16,6 +16,7 @@ import {Dish} from "../../model/dish";
     selector: 'app-add-dish',
     templateUrl: './add-dish.component.html',
     styleUrls: ['./add-dish.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddDishComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {ITag} from "../../../model/tag";
 import {TagTreeService} from "../../services/tag-tree.service";
 import {ContentType, GroupType, TagTree} from "../../services/tag-tree.object";
@@ -10,6 +10,7 @@ import {TagService} from "../../services/tag.service";
     selector: 'app-create-tag-dialog',
     templateUrl: './create-tag-dialog.component.html',
     styleUrls: ['./create-tag-dialog.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CreateTagDialogComponent implements OnInit {

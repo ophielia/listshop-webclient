@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {IToken, Token, TokenType} from "./token";
 import {TextAndSelection} from "../ingredient-input/text-and-selection";
 import {ISuggestion} from "../../model/suggestion";
@@ -15,6 +15,7 @@ import {IIngredient, Ingredient} from "../../model/Ingredient";
     selector: 'app-edit-ingredient-inline',
     templateUrl: './edit-ingredient-inline.component.html',
     styleUrls: ['./edit-ingredient-inline.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditIngredientInlineComponent implements OnInit, OnDestroy {

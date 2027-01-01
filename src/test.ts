@@ -16,7 +16,7 @@ getTestBed().initTestEnvironment(
 }
 );
 
-// Match the application's Zone-based change detection in Angular 21.
+// Match the application's Zone-based change detection.
 beforeEach(() => {
   getTestBed().configureTestingModule({providers: [provideZoneChangeDetection()]});
 });

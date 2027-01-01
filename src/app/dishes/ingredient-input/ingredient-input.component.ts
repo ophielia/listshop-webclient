@@ -1,13 +1,14 @@
 import {
-    Component,
-    ElementRef,
-    EventEmitter,
-    HostListener,
-    Input,
-    OnDestroy,
-    OnInit,
-    Output,
-    ViewChild
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+  ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {BehaviorSubject, Observable, Subscription} from "rxjs";
 import {EntryEvent} from "../edit-ingredient-inline/entry-event";
@@ -18,6 +19,7 @@ import {TextAndSelection} from "./text-and-selection";
     selector: 'app-ingredient-input',
     templateUrl: './ingredient-input.component.html',
     styleUrls: ['./ingredient-input.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class IngredientInputComponent implements OnInit, OnDestroy {

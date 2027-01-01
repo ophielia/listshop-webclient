@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {IMealPlan} from "../../model/mealplan";
 import {MealPlanService} from "../../shared/services/meal-plan.service";
 import {ConfirmDialogService} from "../../shared/services/confirm-dialog.service";
@@ -8,6 +8,7 @@ import {ConfirmDialogService} from "../../shared/services/confirm-dialog.service
     selector: 'app-mealplan-select',
     templateUrl: './mealplan-select.component.html',
     styleUrls: ['./mealplan-select.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MealplanSelectComponent implements OnInit, OnDestroy {

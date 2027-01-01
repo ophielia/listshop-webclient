@@ -35,6 +35,8 @@ test('login validates empty input without sending credentials', async ({page}) =
 });
 
 test('login stores the session, renders lists, survives reload and logs out', async ({page}) => {
+  // Keep the copyright year consistent with the approved screenshots.
+  await page.clock.setFixedTime(new Date('2026-07-01T12:00:00Z'));
   await page.goto('/user/login');
   await page.locator('[formControlName="email"]').fill('upgrade@example.com');
   await page.getByPlaceholder('password', {exact: true}).fill('UpgradePassword123');
@@ -77,6 +79,8 @@ test('an expired API session returns to login and clears stored credentials', as
 });
 
 test('login layout baseline', async ({page}) => {
+  // Keep the copyright year consistent with the approved screenshots.
+  await page.clock.setFixedTime(new Date('2026-07-01T12:00:00Z'));
   await page.goto('/user/login');
   await expect(page.getByRole('button', {name: 'Login', exact: true})).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
@@ -152,7 +156,7 @@ test('themed list switch and dish autocomplete preserve selection behavior', asy
   await expect(page.getByText('Apple', {exact: true})).toBeVisible();
   const toggle = page.getByRole('switch');
   await expect(toggle).toBeChecked();
-  await expect(page.locator('.p-toggleswitch-slider')).toHaveCSS('background-color', 'rgb(230, 125, 33)');
+  await expect(toggle).toHaveCSS('background-color', 'rgb(230, 125, 33)');
   await toggle.focus();
   await page.keyboard.press('Space');
   await expect(toggle).not.toBeChecked();
@@ -167,9 +171,9 @@ test('themed list switch and dish autocomplete preserve selection behavior', asy
   const bounds = await option.boundingBox();
   expect(bounds.x).toBeGreaterThanOrEqual(0);
   expect(bounds.x + bounds.width).toBeLessThanOrEqual(page.viewportSize().width);
-  const screenshotPath = testInfo.outputPath('primeng-list-controls.png');
+  const screenshotPath = testInfo.outputPath('list-controls.png');
   await page.screenshot({path: screenshotPath, fullPage: true, animations: 'disabled'});
-  await testInfo.attach('primeng-list-controls', {path: screenshotPath, contentType: 'image/png'});
+  await testInfo.attach('list-controls', {path: screenshotPath, contentType: 'image/png'});
   await option.click();
   await expect.poll(() => selectedDish).toBe(true);
   expect(errors).toEqual([]);

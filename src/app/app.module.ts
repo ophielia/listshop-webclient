@@ -1,9 +1,7 @@
 import {APP_INITIALIZER, ErrorHandler, NgModule} from '@angular/core';
-import {providePrimeNG} from 'primeng/config';
-import {listshopTheme} from './shared/listshop-theme';
 import {Router, RouterModule} from '@angular/router';
 import {BrowserModule} from '@angular/platform-browser';
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {ReactiveFormsModule} from '@angular/forms';
 import {SharedModule} from './shared/shared.module';
@@ -50,7 +48,6 @@ const initAppConfig = (envService: EnvironmentLoaderService) => {
             enableTracing: false,
             initialNavigation: 'enabledBlocking'
         })], providers: [
-        providePrimeNG({theme: {preset: listshopTheme, options: {darkModeSelector: false}}}),
         AlertService,
         { provide: HTTP_INTERCEPTORS, useClass: ListShopTokenInterceptor, multi: true },
         { provide: HTTP_INTERCEPTORS, useClass: AuthenticationInterceptor, multi: true },
@@ -64,7 +61,7 @@ const initAppConfig = (envService: EnvironmentLoaderService) => {
         },
         AuthGuardHandler,
         PartyGuardHandler,
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ] })
 export class AppModule {
 

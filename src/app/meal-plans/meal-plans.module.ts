@@ -3,7 +3,6 @@ import {CommonModule} from '@angular/common';
 
 import {MealPlansRoutingModule} from './meal-plans-routing.module';
 import {SharedModule} from "../shared/shared.module";
-import {ToggleSwitchModule} from "primeng/toggleswitch";
 import {FormsModule} from "@angular/forms";
 import {NgbRatingModule} from "@ng-bootstrap/ng-bootstrap";
 import {MealPlansComponent} from "./meal-plans.component";
@@ -27,7 +26,6 @@ import {PlanContext} from "./plan-context/plan-context";
         CommonModule,
         MealPlansRoutingModule,
         SharedModule,
-        ToggleSwitchModule,
         FormsModule,
         NgbRatingModule
     ],

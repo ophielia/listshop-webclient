@@ -1,6 +1,6 @@
 import {fakeAsync, TestBed, tick} from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { HttpErrorResponse, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import {LoggerModule, NGXLogger, NgxLoggerLevel} from 'ngx-logger';
 import {ListShopErrorHandler} from './list-shop-error-handler';
 import {AlertService} from '../services/alert.service';
@@ -16,7 +16,7 @@ describe('Application error handling with the Ivy logger', () => {
             serverLogLevel: NgxLoggerLevel.ERROR,
             disableConsoleLogging: false
         })],
-    providers: [ListShopErrorHandler, { provide: AlertService, useValue: alerts }, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [ListShopErrorHandler, { provide: AlertService, useValue: alerts }, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 });
   });
 

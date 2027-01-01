@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Meta, Title} from '@angular/platform-browser';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AuthenticationService} from "../../shared/services/authentication.service";
@@ -11,6 +11,7 @@ import {NgxSpinnerService} from "ngx-spinner";
     selector: 'app-delete-user',
     templateUrl: './delete-user.component.html',
     styleUrls: ['./delete-user.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DeleteUserComponent implements OnInit {

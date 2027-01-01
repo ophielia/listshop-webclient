@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Meta, Title} from "@angular/platform-browser";
 import {ActivatedRoute, Router} from "@angular/router";
 import {LandingFixService} from "../../shared/services/landing-fix.service";
@@ -19,6 +19,7 @@ import {Dish} from "../../model/dish";
     selector: 'app-add-dish-to-plan',
     templateUrl: './add-dish-to-plan.component.html',
     styleUrls: ['./add-dish-to-plan.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddDishToPlanComponent implements OnInit, OnDestroy {

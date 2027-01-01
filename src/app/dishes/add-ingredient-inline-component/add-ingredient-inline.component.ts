@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {EditIngredientInlineComponent} from "../edit-ingredient-inline/edit-ingredient-inline.component";
 import {FoodService} from "../../shared/services/food.service";
 import {NGXLogger} from "ngx-logger";
@@ -9,6 +9,7 @@ import {Ingredient} from "../../model/Ingredient";
     selector: 'app-add-ingredient-inline',
     templateUrl: './add-ingredient-inline.component.html',
     styleUrls: ['./add-ingredient-inline.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddIngredientInlineComponent extends EditIngredientInlineComponent {

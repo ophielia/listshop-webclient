@@ -1,22 +1,10 @@
 
 
-
-
-<p-autoComplete
-  [(ngModel)]="autoSelectedTag"
-  [suggestions]="filteredTags"
-  (completeMethod)="filterTags($event)"
-  optionLabel="name"
-  inputStyleClass="autocomplete-input"
-  panelStyleClass="autocomplete-panel"
-  styleClass="ls-autocomplete"
-  focus=true
-  [delay]="200"
-  (onSelect)="bingo($event.value)"
-  (keyup.enter)="checkSearchEnter(focusanchor)"
-  (keyup.escape)="cancelSelectTag()"
-  placeholder="{{placeholderText}}" [minLength]="1" #focusanchor>
-  <ng-template let-autoSelectedTag pTemplate="item">
+<input class="ls-autocomplete" [(ngModel)]="query" [ngbTypeahead]="searchTags"
+        [resultTemplate]="item" [placeholder]="placeholderText || ''" popupClass="ls-suggestions"
+        (selectItem)="$event.preventDefault(); selectTag($event.item)"
+        (keyup.escape)="cancelSelectTag()">
+      <ng-template let-autoSelectedTag="result" #item>
 
     @if (isRatingTag(autoSelectedTag.tag_type)) {
       <div style="font-size:16px;float:right;margin:10px 10px 0 0">{{autoSelectedTag.name}}
@@ -28,12 +16,6 @@
     }
 
   </ng-template>
-</p-autoComplete>
-
-
-
-
-
 
 @if (showAddTags) {
   <div class="ls-panel " >

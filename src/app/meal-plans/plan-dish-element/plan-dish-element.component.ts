@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {LandingFixService} from "../../shared/services/landing-fix.service";
 import {ActivatedRoute} from "@angular/router";
 import {Title} from "@angular/platform-browser";
@@ -8,6 +8,7 @@ import {Dish} from "../../model/dish";
     selector: 'app-plan-dish-element',
     templateUrl: './plan-dish-element.component.html',
     styleUrls: ['./plan-dish-element.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PlanDishElementComponent implements OnInit {

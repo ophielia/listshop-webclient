@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {ListService} from "../../services/list.service";
 import {INestedShoppingList, IShoppingList} from "../../../model/shoppingList";
 
@@ -7,6 +7,7 @@ import {INestedShoppingList, IShoppingList} from "../../../model/shoppingList";
     selector: 'app-list-select',
     templateUrl: './list-select.component.html',
     styleUrls: ['./list-select.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ListSelectComponent implements OnInit, OnDestroy {

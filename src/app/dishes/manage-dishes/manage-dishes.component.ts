@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {LandingFixService} from "../../shared/services/landing-fix.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {Meta, Title} from "@angular/platform-browser";
@@ -22,6 +22,7 @@ import {ShoppingList} from "../../model/shoppingList";
     selector: 'app-manage-dishes',
     templateUrl: './manage-dishes.component.html',
     styleUrls: ['./manage-dishes.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ManageDishesComponent implements OnInit, OnDestroy {

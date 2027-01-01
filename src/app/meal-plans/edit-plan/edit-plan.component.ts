@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {Meta, Title} from "@angular/platform-browser";
 import {ActivatedRoute, Router} from "@angular/router";
 import {LandingFixService} from "../../shared/services/landing-fix.service";
@@ -17,6 +17,7 @@ import {IShoppingList} from "../../model/shoppingList";
     selector: 'app-edit-plan',
     templateUrl: './edit-plan.component.html',
     styleUrls: ['./edit-plan.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditPlanComponent implements OnInit, OnDestroy {

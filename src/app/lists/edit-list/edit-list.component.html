@@ -167,8 +167,8 @@
                                 <tr>
                                     <td class="display-frequent">Display Frequent</td>
                                     <td class="display-frequent">
-                                        <p-toggleswitch [(ngModel)]="showFrequent"
-                                                        (onChange)="toggleShowFrequent()"></p-toggleswitch>
+                                        <input type="checkbox" role="switch" class="ls-switch" aria-label="Show frequent items" [(ngModel)]="showFrequent"
+                                                        (ngModelChange)="toggleShowFrequent()">
                                     </td>
                                 </tr>
                             </table>
@@ -178,8 +178,8 @@
                                 <tr>
                                     <td class="display-frequent">Show Crossed Off</td>
                                     <td class="display-frequent">
-                                        <p-toggleswitch [(ngModel)]="showCrossedOff"
-                                                        (onChange)="toggleShowCrossedOff()"></p-toggleswitch>
+                                        <input type="checkbox" role="switch" class="ls-switch" aria-label="Show crossed-off items" [(ngModel)]="showCrossedOff"
+                                                        (ngModelChange)="toggleShowCrossedOff()">
                                     </td>
                                 </tr>
                             </table>

@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Event, NavigationEnd, NavigationStart, Router} from "@angular/router";
 import {AuthenticationService} from "../../services/authentication.service";
 
@@ -6,6 +6,7 @@ import {AuthenticationService} from "../../services/authentication.service";
     selector: 'user-header',
     templateUrl: './user-header.component.html',
     styleUrls: ['./user-header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UserHeaderComponent implements OnInit {

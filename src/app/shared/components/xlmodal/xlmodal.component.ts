@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 
 @Component({
     selector: 'app-xlmodal',
@@ -20,6 +20,7 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
       background: rgba(0, 0, 0, 0.2);
     }
   `],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class XLModalComponent implements OnInit {

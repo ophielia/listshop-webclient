@@ -1,14 +1,16 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
-import {Dish, type IDish} from "../../../model/dish";
-import {NGXLogger} from "ngx-logger";
+import {Observable} from 'rxjs';
+import {debounceTime, map} from 'rxjs/operators';
+import {Component, EventEmitter, Input, Output, ChangeDetectionStrategy} from '@angular/core';
+import {type IDish} from "../../../model/dish";
 
 @Component({
     selector: 'app-dish-select',
     templateUrl: './dish-select.component.html',
     styleUrls: ['./dish-select.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class DishSelectComponent implements OnInit, OnDestroy {
+export class DishSelectComponent {
     @Output() dishSelected: EventEmitter<IDish> = new EventEmitter<IDish>();
     @Output() cancelSelectDish: EventEmitter<boolean> = new EventEmitter<boolean>();
     @Input() showText: string;
@@ -16,51 +18,26 @@ export class DishSelectComponent implements OnInit, OnDestroy {
     @Input() dishList: IDish[];
 
 
-    autoSelectedDish: any;
-    filteredDishList: IDish[];
+    query = "";
 
+    searchDishes = (terms: Observable<string>) => terms.pipe(
+        debounceTime(300),
+        map(query => {
+            const term = query.toLocaleLowerCase();
+            return term && this.dishList
+                ? this.dishList.filter(dish => dish.name?.toLocaleLowerCase().includes(term))
+                : [];
+        })
+    );
 
-    constructor(private logger: NGXLogger) {
+    dishName = (dish: IDish) => dish.name;
 
-    }
-
-    ngOnInit() {
-        this.autoSelectedDish = null;
-    }
-
-    filterDishes(event) {
-        this.logger.debug("in filter dishes: " + event.query)
-        if (event.query) {
-            if (this.dishList) {
-                let filterBy = event.query.toLocaleLowerCase();
-                this.filteredDishList = this.dishList.filter((dish: IDish) =>
-                    dish.name != null && dish.name.toLocaleLowerCase().indexOf(filterBy) !== -1);
-                this.logger.debug("filtered dishes length: " + this.filteredDishList.length)
-            }
-        } else {
-            this.filteredDishList = null;
-        }
-    }
-
-    bingo(event) {
-        this.logger.debug("was in bingo");
-        this.logger.debug("event is: " + event)
-        this.dishSelected.emit(event);
-        this.autoSelectedDish = null;
-        this.filteredDishList = null;
-        if (event) {
-            event.panelVisible = false;
-        }
+    selectDish(dish: IDish) {
+        this.dishSelected.emit(dish);
+        this.query = "";
     }
 
     cancelDishInput() {
         this.cancelSelectDish.emit(true);
     }
-
-    ngOnDestroy() {
-
-    }
-
 }
-
-

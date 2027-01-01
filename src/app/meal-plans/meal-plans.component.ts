@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 
 
 import {Event, NavigationEnd, NavigationStart, Router} from '@angular/router';
@@ -7,6 +7,7 @@ import {Event, NavigationEnd, NavigationStart, Router} from '@angular/router';
     selector: 'app-meal-plans',
     templateUrl: './meal-plans.component.html',
     styleUrls: ['./meal-plans.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MealPlansComponent implements OnInit {

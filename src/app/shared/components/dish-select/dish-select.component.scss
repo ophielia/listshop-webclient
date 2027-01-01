@@ -1,31 +1,3 @@
-:host ::ng-deep .p-autocomplete {
-  display:block;
-}
-
-:host ::ng-deep input.p-autocomplete-input {
-  width: 100%;
-  &:focus {
-    outline: black auto 1px;
-  }
-
-}
-
-:host ::ng-deep .p-autocomplete-option {
-  white-space: normal;
-}
-
-:host ::ng-deep .p-autocomplete-option-selected {
-  background-color: #777777;
-  color: white;
-}
-
-
-
-.autocomplete-input {
-  width: 90%;
-}
-
-
 table {
   width: 100%;
 

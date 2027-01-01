@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {AuthenticationService} from "../../../shared/services/authentication.service";
 import {EnvironmentLoaderService} from "../../../shared/services/environment-loader.service";
@@ -9,6 +9,7 @@ import {NGXLogger} from "ngx-logger";
     selector: 'app-intro-two',
     templateUrl: './intro-two.component.html',
     styleUrls: ['./intro-two.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class IntroTwoComponent implements OnInit {

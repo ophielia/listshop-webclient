@@ -1,10 +1,11 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 
 
 @Component({
     selector: 'app-generate-list',
     templateUrl: './generate-list.component.html',
     styleUrls: ['./generate-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenerateListComponent implements OnInit, OnDestroy {

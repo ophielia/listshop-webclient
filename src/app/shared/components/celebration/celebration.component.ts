@@ -1,4 +1,4 @@
-import {Component, ElementRef, Inject, OnInit, PLATFORM_ID, Renderer2, ViewChild} from '@angular/core';
+import {Component, ElementRef, Inject, OnInit, PLATFORM_ID, Renderer2, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {CelebrationService} from "../../services/celebration.service";
 import {NavigationStart, Router} from "@angular/router";
 import {filter} from "rxjs/operators";
@@ -10,6 +10,7 @@ class CelebrateService {
     selector: 'app-celebration',
     templateUrl: './celebration.component.html',
     styleUrls: ['./celebration.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CelebrationComponent implements OnInit {

@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, Input, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Alert, AlertType} from "../../model/alert";
 import {AlertService} from "../services/alert.service";
 import {NGXLogger} from "ngx-logger";
@@ -7,6 +7,7 @@ import {NGXLogger} from "ngx-logger";
     selector: 'app-alert',
     templateUrl: './alert.component.html',
     styleUrls: ['./alert.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AlertComponent {

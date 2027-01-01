@@ -1,10 +1,10 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {fakeAsync, TestBed, tick} from '@angular/core/testing';
 import {FormsModule} from '@angular/forms';
-import {ToggleSwitchModule} from 'primeng/toggleswitch';
 
 @Component({
-    template: '<p-toggleswitch [(ngModel)]="enabled" [disabled]="disabled" (onChange)="selected = $event.checked"></p-toggleswitch>',
+    template: '<input type="checkbox" role="switch" [(ngModel)]="enabled" [disabled]="disabled" (ngModelChange)="selected = $event">',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 class SwitchHostComponent {
@@ -16,7 +16,7 @@ class SwitchHostComponent {
 describe('List and meal-plan switch integration', () => {
   it('updates the form model and event value, and respects disabled state', fakeAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [SwitchHostComponent], imports: [FormsModule, ToggleSwitchModule]
+      declarations: [SwitchHostComponent], imports: [FormsModule]
     });
     const fixture = TestBed.createComponent(SwitchHostComponent);
     fixture.detectChanges();

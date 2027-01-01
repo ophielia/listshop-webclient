@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 
 import {RouteMessageService} from "../../services/route-message.service";
@@ -7,6 +7,7 @@ import {AlertService} from "../../services/alert.service";
 @Component({
     selector: 'route-message',
     templateUrl: './route-message.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RouteMessageComponent implements OnInit {

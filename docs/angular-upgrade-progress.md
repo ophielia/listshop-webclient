@@ -1,6 +1,16 @@
 # Angular upgrade progress
 
-## Current checkpoint — Angular 21
+## Current checkpoint — Angular 22
+
+Angular 22.3.4 uses CLI/build 22.3.2, CDK 22.3.6, TypeScript 6.0.3 and ng-bootstrap 21. Node and npm remain pinned at 24.15.0 and 11.21.2.
+
+- Angular migrations preserve eager change detection, XHR, DI interceptors and existing template strictness. TypeScript strict mode remains off. The app retains Zone.js, NgModules and the Webpack browser and Karma builders. Angular 22 deprecates both builders.
+- PrimeNG 22 displayed an invalid-license banner. Replaced its autocomplete with ng-bootstrap typeahead and its switch with a native checkbox styled as a switch. Only the two screenshot tests fix the browser date to preserve the original footer year in screenshot comparisons. ESLint 9 uses flat configuration with the existing correctness rules.
+- The build-angular overrides select patched http-proxy-middleware 4.2.2 and terser 5.51.4. Recheck both pins when updating the builder. Remove them once the builder resolves patched versions on its own.
+- Clean strict-peer installation, dependency tree check, lint and all 17 focused tests passed. npm audit reported zero vulnerabilities in both the root and e2e projects.
+- Default and production builds passed, including the Docker build stage. All 16 desktop and mobile Playwright checks passed against mocked APIs with unchanged screenshot baselines. Live backend and deployment checks remain outstanding.
+
+## Previous checkpoint — Angular 21
 
 **Angular 21 implementation and automated validation complete. Stop for review before Angular 22.**
 

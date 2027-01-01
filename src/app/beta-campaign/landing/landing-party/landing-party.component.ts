@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {CelebrationService} from "../../../shared/services/celebration.service";
 import {AuthenticationService} from "../../../shared/services/authentication.service";
 
@@ -6,6 +6,7 @@ import {AuthenticationService} from "../../../shared/services/authentication.ser
     selector: 'app-landing-party',
     templateUrl: './landing-party.component.html',
     styleUrls: ['./landing-party.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LandingPartyComponent implements OnInit {

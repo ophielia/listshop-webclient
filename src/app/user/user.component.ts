@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Router, type Event, NavigationStart, RoutesRecognized,
   RouteConfigLoadStart, RouteConfigLoadEnd,
@@ -8,6 +8,7 @@ import { Router, type Event, NavigationStart, RoutesRecognized,
     selector: 'app-user',
     templateUrl: './user.component.html',
     styleUrls: ['./user.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UserComponent implements OnInit {

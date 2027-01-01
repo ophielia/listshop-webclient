@@ -825,13 +825,68 @@ img.lg-button {
   // width:100px
 }
 
-.ls-autocomplete{
-  display:block;
-  width: inherit;
-  background-color:white;
+.ls-autocomplete {
+  display: block;
+  width: 100%;
+  padding: 1px 3px;
+  background: white;
+  border: 1px solid #777;
+  border-radius: 4px;
 
+  &:focus {
+    outline: 2px solid #e67d21;
+  }
 }
 
+.ls-suggestions.dropdown-menu {
+  max-height: 200px;
+  max-width: calc(100vw - 16px);
+  overflow-y: auto;
+
+  .dropdown-item {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: flow-root;
+  }
+
+  .dropdown-item.active {
+    background-color: #777;
+    color: white;
+  }
+}
+
+input.ls-switch {
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  vertical-align: middle;
+  border-radius: 12px;
+  background: #94a3b8;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    display: block;
+    margin: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  &:checked {
+    background: #e67d21;
+
+    &::before {
+      transform: translateX(16px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 2px;
+  }
+}
 
 /* card bases */
 .ls-card {

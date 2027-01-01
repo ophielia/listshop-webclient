@@ -1,4 +1,4 @@
-import {Component, HostListener, Inject, AfterViewInit, ViewChild, DOCUMENT} from '@angular/core';
+import {Component, HostListener, Inject, AfterViewInit, ViewChild, DOCUMENT, ChangeDetectionStrategy} from '@angular/core';
 
 import { WINDOW } from '../../shared/services/windows.service';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
@@ -8,6 +8,7 @@ import {AuthenticationService} from "../../shared/services/authentication.servic
     selector: 'app-content-header',
     templateUrl: './content-header.component.html',
     styleUrls: ['./content-header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ContentHeaderComponent implements AfterViewInit  {
